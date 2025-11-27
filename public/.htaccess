@@ -1,0 +1,24 @@
+# Enable file uploads and set PHP limits
+php_flag file_uploads On
+php_value upload_max_filesize 50M
+php_value post_max_size 60M
+php_value max_execution_time 300
+php_value memory_limit 256M
+php_value max_file_uploads 20
+
+# Rewrite rules for React Router
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /License/
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /License/index.html [L]
+</IfModule>
+
+# Allow access to uploads directory
+<Directory "uploads">
+    Options +FollowSymLinks
+    AllowOverride All
+    Require all granted
+</Directory>
